@@ -5,16 +5,16 @@ import redis
 from check import check_policy_simple, update_activity_status
 from ml_hybrid import hybrid_classifier
 
-# Конфигурация базы данных
+# Конфигурация базы данных (MVP — хардкод под docker-compose)
 db_config = {
-    'dbname': 'activity_monitoring',
+    'dbname': 'postgres',
     'user': 'postgres',
-    'password': '123456',
-    'host': 'localhost'
+    'password': 'password',
+    'host': 'monitoringdb'
 }
 
 # Подключаемся к Redis
-r = redis.Redis(host='localhost', port=6379, db=0)
+r = redis.Redis(host='redis', port=6379, db=0)
 
 print("Worker started. Waiting for tasks...")
 

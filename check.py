@@ -49,10 +49,10 @@ def update_activity_status(time: str, employee_id: str, new_status: str):
     Обновляет classification_status для конкретной активности
     """
     conn = psycopg2.connect(
-        dbname='activity_monitoring',
+        dbname='postgres',
         user='postgres',
-        password='123456',
-        host='localhost'
+        password='password',
+        host='monitoringdb'
     )
 
     try:
